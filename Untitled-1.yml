@@ -1,0 +1,20 @@
+---
+- hosts: test
+  become: yes
+  tasks:
+
+  - name: install the Apache2
+    yum:
+     name: httpd
+     state: latest
+  
+  - name: Start service httpd, if not started
+    service:
+      name: httpd
+      state: started
+
+  - name: Copy file with owner and permissions
+    copy:
+     src: index_1.html
+     dest: /var/www/html/
+       
